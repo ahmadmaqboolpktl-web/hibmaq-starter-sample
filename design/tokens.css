@@ -1,0 +1,28 @@
+/* Generated from tokens.json (HIBMAQ Starter sample v2). Components use these vars only. */
+:root{
+  --c-bg:#f1efeb; --c-surface:#e6e2db; --c-card:#ffffff; --c-border:#d9d4cb; --c-border-input:#857e74;
+  --c-text:#141210; --c-text-muted:#5a554e;
+  --c-accent:#1d6a48; --c-accent-hover:#165537; --c-on-accent:#ffffff; --c-accent-soft:#7fd6a8;
+  --c-dark-bg:#0f0e0d; --c-dark-surface:#1c1a18; --c-on-dark:#f2eee8; --c-on-dark-muted:#a9a196; --c-gold:#e2a35a;
+  --c-whatsapp:#0f7a40; --c-on-whatsapp:#ffffff; --c-success:#1d6a48; --c-danger:#b42318;
+
+  --f-display:'Archivo','Arial Narrow',sans-serif;
+  --f-serif:Fraunces,Georgia,serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --f-sans:Manrope,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+
+  --t-mono:12px; --t-sm:14px; --t-base:16px; --t-lg:20px; --t-xl:32px; --t-display:96px;
+  --lh-sm:22px; --lh-base:26px; --lh-lg:30px;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+
+  --r-sm:8px; --r-md:14px; --r-lg:24px; --r-xl:32px; --r-pill:999px;
+
+  --sh-card:0 1px 2px rgba(20,18,16,.05),0 8px 24px rgba(20,18,16,.06);
+  --sh-float:0 10px 40px rgba(20,18,16,.12),0 2px 6px rgba(20,18,16,.06);
+  --sh-pop:0 30px 80px rgba(20,18,16,.25);
+
+  --m-fast:150ms; --m-base:320ms; --m-slow:900ms; --ease:cubic-bezier(.2,.8,.2,1);
+
+  --max:1240px; --gutter:20px; --nav-max:960px;
+}

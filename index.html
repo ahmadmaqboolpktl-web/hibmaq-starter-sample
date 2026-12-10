@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsoon Brew Café | Specialty Coffee in Fort Kochi</title>
+<meta name="claude:search" content="A one-page sample website for a fictional specialty coffee café, made as a HIBMAQ Starter package demo. A floating navigation bar opens into a menu panel, the hero shows sculpted misty coffee hills, then the story, a tabbed menu with prices, live opening hours, a dark topographic call-to-action and a sunset footer with fishing nets and a giant wordmark. A premium café or small business website template.">
+<meta name="description" content="Single-origin Kerala coffee, fresh bakes and a quiet corner in Fort Kochi. Open daily. Order or reserve on WhatsApp.">
+<meta name="theme-color" content="#f1efeb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Monsoon Brew Café, Fort Kochi">
+<meta property="og:description" content="Single-origin Kerala coffee and fresh bakes. Open daily.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23141210'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' fill='%237a4a2b'/%3E%3Cpath d='M16 7c-3 4 3 8 0 18' stroke='%23141210' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Fraunces:opsz,wght@9..144,300..400&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design/tokens.css">
+<style>
+/* VOICE  calm, crafted, premium local café
+   IDEA   a field journal from the Western Ghats to a Fort Kochi verandah
+   PICTURE sculpted misty coffee hills (hero), topographic contour cut (CTA), sunset fishing nets (footer)
+   COLOUR warm stone ground, near-black ink, monsoon green accent, sunset gold only at night
+   TYPE   condensed grotesk display, light serif for quiet lines, mono for small labels, Manrope body */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:var(--f-sans);font-size:var(--t-base);line-height:var(--lh-base);background:var(--c-bg);color:var(--c-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--f-mono);font-size:var(--t-mono);line-height:16px;letter-spacing:.08em;text-transform:uppercase}
+.skip{position:absolute;left:var(--s-4);top:-60px;background:var(--c-text);color:var(--c-bg);padding:var(--s-2) var(--s-4);border-radius:var(--r-sm);z-index:100}
+.skip:focus{top:var(--s-4)}
+:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px;border-radius:var(--r-sm)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:48px;padding:0 var(--s-5);border-radius:var(--r-pill);font:700 var(--t-sm)/1 var(--f-sans);border:1px solid transparent;cursor:pointer;transition:transform var(--m-fast) var(--ease),background var(--m-fast),color var(--m-fast);white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--c-text);color:var(--c-bg)}
+.btn-ink:hover{background:var(--c-accent)}
+.btn-line{border-color:var(--c-text);color:var(--c-text)}
+.btn-line:hover{background:var(--c-text);color:var(--c-bg)}
+.btn-wa{background:var(--c-whatsapp);color:var(--c-on-whatsapp)}
+.btn-sm{min-height:40px;padding:0 var(--s-4)}
+.tbtn{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-4);border-radius:var(--r-sm);font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent;transition:background var(--m-fast),transform var(--m-fast)}
+.tbtn svg{width:14px;height:14px}
+.tbtn:hover{transform:translateY(-1px)}
+.tbtn-go{background:var(--c-accent);color:var(--c-on-accent);border-color:var(--c-accent-soft);box-shadow:0 0 0 3px rgba(127,214,168,.15)}
+.tbtn-go:hover{background:var(--c-accent-hover)}
+.tbtn-dk{background:var(--c-dark-surface);color:var(--c-on-dark);border-color:rgba(242,238,232,.14)}
+.tbtn-dk:hover{background:#2a2724}
+
+/* ---------- NAV: floating bar that grows into a panel ---------- */
+.nav-shell{position:fixed;top:var(--s-4);left:0;right:0;z-index:60;padding:0 var(--s-4);pointer-events:none}
+.bar{pointer-events:auto;max-width:var(--nav-max);margin:0 auto;background:rgba(255,255,255,.72);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border:1px solid rgba(255,255,255,.7);border-radius:22px;box-shadow:var(--sh-float);transition:background var(--m-base),box-shadow var(--m-base),border-radius var(--m-base)}
+.bar.solid,.bar.open{background:rgba(255,255,255,.94)}
+.bar-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);height:60px;padding:0 var(--s-2) 0 var(--s-4)}
+.brand{display:flex;align-items:center;gap:var(--s-2);font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:19px;letter-spacing:.01em;text-transform:uppercase}
+.brand svg{width:30px;height:30px}
+.links{display:flex;align-items:center;gap:var(--s-1);list-style:none}
+.links a,.links button{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 var(--s-3);border-radius:var(--r-pill);font-size:var(--t-sm);font-weight:600;background:none;border:0;cursor:pointer;transition:background var(--m-fast)}
+.links a:hover,.links button:hover,.links button[aria-expanded="true"]{background:rgba(20,18,16,.06)}
+.links a[aria-current="true"]{background:rgba(20,18,16,.06)}
+.chev{width:14px;height:14px;transition:transform var(--m-base) var(--ease)}
+[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.bar-end{display:flex;align-items:center;gap:var(--s-2)}
+.burger{display:none;width:44px;height:44px;border:0;background:rgba(20,18,16,.06);border-radius:var(--r-pill);cursor:pointer;place-items:center}
+.burger svg{width:20px;height:20px}
+.burger .x{display:none}
+.burger[aria-expanded="true"] .x{display:block}.burger[aria-expanded="true"] .h{display:none}
+.panel-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--m-base) var(--ease)}
+.bar.open .panel-wrap{grid-template-rows:1fr}
+.panel-in{overflow:hidden}
+.mega{display:grid;grid-template-columns:220px 1fr;gap:var(--s-5);padding:var(--s-2) var(--s-5) var(--s-5);border-top:1px solid var(--c-border);margin:0 var(--s-2)}
+.quick{list-style:none;display:grid;gap:2px;padding-top:var(--s-4)}
+.quick a{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-2) var(--s-3);border-radius:var(--r-sm);font-size:var(--t-sm);font-weight:600}
+.quick a:hover{background:var(--c-bg)}
+.quick svg{width:18px;height:18px;color:var(--c-accent);flex:none}
+.quick small{display:block;font-weight:500;color:var(--c-text-muted);font-size:12px;line-height:16px}
+.mcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5);padding-top:var(--s-4)}
+.mcols h3{font-family:var(--f-mono);font-size:var(--t-mono);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--c-text-muted);display:flex;align-items:center;gap:var(--s-2);margin-bottom:var(--s-2)}
+.mcols h3 i{width:6px;height:6px;border-radius:50%;background:var(--c-accent)}
+.mcols ul{list-style:none}
+.mcols a{display:flex;justify-content:space-between;gap:var(--s-2);font-size:13.5px;line-height:20px;padding:5px 0;color:var(--c-text);border-bottom:1px dashed transparent}
+.mcols a:hover{border-bottom-color:var(--c-border-input)}
+.mcols a span{color:var(--c-text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mpanel{display:none;padding:0 var(--s-3) var(--s-3)}
+.acc{background:var(--c-bg);border-radius:var(--r-md);margin-top:var(--s-2)}
+.acc summary,.acc>a{display:flex;justify-content:space-between;align-items:center;list-style:none;padding:var(--s-4);font-weight:600;cursor:pointer;min-height:52px}
+.acc summary::-webkit-details-marker{display:none}
+.acc[open] summary .chev{transform:rotate(180deg)}
+.acc ul{list-style:none;padding:0 var(--s-4) var(--s-3)}
+.acc li a{display:flex;justify-content:space-between;align-items:center;gap:var(--s-2);padding:var(--s-2) 0;font-size:var(--t-sm);color:var(--c-text-muted)}
+.acc li a::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--c-border-input);flex:none}
+.acc li a b{flex:1;font-weight:500;color:var(--c-text)}
+.mpanel .btn{width:100%;margin-top:var(--s-3)}
+
+/* ---------- HERO: condensed headline over sculpted hills ---------- */
+.hero{position:relative;min-height:min(100svh,980px);padding:120px 0 0;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.hero-top{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--s-7);align-items:end}
+.status{display:inline-flex;align-items:center;gap:var(--s-2);padding:6px 12px 6px 10px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--r-pill);font-size:13px;font-weight:600;margin-bottom:var(--s-5)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c-text-muted)}
+.status.open .dot{background:var(--c-success);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(29,106,72,.5)}70%,100%{box-shadow:0 0 0 7px rgba(29,106,72,0)}}
+.hero h1{font-family:var(--f-display);font-weight:800;font-stretch:68%;text-transform:uppercase;font-size:clamp(54px,8.2vw,124px);line-height:.86;letter-spacing:-.01em;text-wrap:balance}
+.hero-side{padding-bottom:var(--s-2)}
+.hero-side p{font-family:var(--f-serif);font-weight:300;font-size:clamp(22px,2.2vw,28px);line-height:1.25;margin-bottom:var(--s-5);max-width:24ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.hills{position:relative;flex:1;min-height:clamp(280px,30vw,460px);margin-top:var(--s-4);z-index:1}
+.layer{position:absolute;left:-2%;right:-2%;bottom:0;will-change:transform}
+.layer svg{width:100%;height:auto}
+.l1{bottom:34%}.l2{bottom:12%}.l3{bottom:-2%}
+.mist{position:absolute;left:-20%;width:140%;height:90px;background:radial-gradient(closest-side,rgba(241,239,235,.95),rgba(241,239,235,0));filter:blur(8px);animation:drift 26s ease-in-out infinite alternate;z-index:2;pointer-events:none}
+.mist.m1{bottom:44%}.mist.m2{bottom:20%;animation-duration:34s;animation-direction:alternate-reverse;opacity:.8}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.rain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.35;background-image:repeating-linear-gradient(104deg,transparent 0 22px,rgba(20,18,16,.18) 22px 23px,transparent 23px 61px);background-size:220px 220px;animation:rain 1.1s linear infinite;mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
+@keyframes rain{to{background-position:-60px 220px}}
+.bean{position:absolute;left:47%;top:4%;width:clamp(80px,9vw,140px);z-index:3;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(20,18,16,.25))}
+@keyframes float{50%{transform:translateY(-16px) rotate(8deg)}}
+.scroll-pill{position:absolute;left:var(--gutter);bottom:var(--s-5);z-index:4;display:inline-flex;align-items:center;gap:var(--s-2);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);padding:8px 12px;border-radius:var(--r-sm)}
+.scroll-pill i{width:1px;height:14px;background:currentColor;animation:tick 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes tick{50%{transform:scaleY(.3)}}
+.hero-tag{position:absolute;right:var(--gutter);bottom:var(--s-5);z-index:4;color:var(--c-on-dark);text-align:right}
+
+/* ---------- STORY ---------- */
+section{position:relative}
+.band{padding:clamp(80px,10vw,140px) 0}
+.label{display:flex;align-items:center;gap:var(--s-3);color:var(--c-text-muted);margin-bottom:var(--s-5)}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-accent)}
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
+.story blockquote{font-family:var(--f-serif);font-weight:300;font-size:clamp(32px,4.2vw,58px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.story blockquote span{color:var(--c-text-muted)}
+.story-copy p{color:var(--c-text-muted);margin-bottom:var(--s-4);max-width:54ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--s-7);border-top:1px solid var(--c-text)}
+.fact{padding:var(--s-5) var(--s-4) 0 0}
+.fact+.fact{padding-left:var(--s-4);border-left:1px solid var(--c-border)}
+.fact b{display:block;font-family:var(--f-display);font-stretch:70%;font-weight:800;font-size:clamp(40px,4.6vw,64px);line-height:1;text-transform:uppercase}
+.fact span{display:block;margin-top:var(--s-2);font-size:var(--t-sm);color:var(--c-text-muted)}
+
+/* ---------- MENU ---------- */
+.menu{background:var(--c-card);border-radius:var(--r-xl);margin:0 var(--s-4)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s-5);flex-wrap:wrap;margin-bottom:var(--s-7)}
+.h2{font-family:var(--f-display);font-weight:800;font-stretch:70%;text-transform:uppercase;font-size:clamp(44px,6vw,84px);line-height:.9;text-wrap:balance}
+.tabs{display:inline-flex;background:var(--c-bg);border-radius:var(--r-pill);padding:4px}
+.tab{border:0;background:transparent;font-weight:700;font-size:var(--t-sm);color:var(--c-text-muted);padding:0 var(--s-5);min-height:44px;border-radius:var(--r-pill);cursor:pointer;transition:background var(--m-base),color var(--m-base)}
+.tab[aria-selected="true"]{background:var(--c-text);color:var(--c-bg)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-8)}
+.items[hidden]{display:none}
+.items.show{animation:fadeUp var(--m-slow) var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-1) var(--s-4);padding:var(--s-5) 0;border-bottom:1px solid var(--c-border)}
+.item h3{grid-column:1;grid-row:1;font-size:var(--t-lg);font-weight:700;display:flex;gap:var(--s-2);align-items:center;flex-wrap:wrap}
+.item p{grid-column:1;font-size:var(--t-sm);line-height:var(--lh-sm);color:var(--c-text-muted)}
+.price{grid-column:2;grid-row:1;font-family:var(--f-display);font-stretch:75%;font-weight:700;font-size:24px;white-space:nowrap}
+.pop{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--c-accent);color:var(--c-on-accent);padding:4px 7px;border-radius:4px}
+.menu-foot{margin-top:var(--s-6);display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);flex-wrap:wrap;color:var(--c-text-muted);font-size:var(--t-sm)}
+
+/* ---------- VISIT ---------- */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-4)}
+.vcard{background:var(--c-card);border-radius:var(--r-lg);padding:clamp(28px,4vw,48px)}
+.vcard h3{font-family:var(--f-display);font-weight:800;font-stretch:72%;text-transform:uppercase;font-size:var(--t-xl);line-height:1;margin-bottom:var(--s-5)}
+.clist{list-style:none;display:grid;gap:var(--s-4)}
+.clist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--s-3)}
+.clist svg{width:20px;height:20px;color:var(--c-accent);margin-top:3px}
+.clist a{text-decoration:underline;text-decoration-color:var(--c-border-input);text-underline-offset:3px}
+.clist a:hover{text-decoration-color:var(--c-accent)}
+.vcard .hero-cta{margin-top:var(--s-6)}
+table{width:100%;border-collapse:collapse;font-size:var(--t-sm)}
+td{padding:var(--s-3) 0;border-bottom:1px solid var(--c-border)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.today td{font-weight:700;color:var(--c-accent)}
+tr.today td:first-child::after{content:" · Today";font-weight:600}
+
+/* ---------- CTA: topographic cut ---------- */
+.cta{position:relative;background:var(--c-dark-bg);color:var(--c-on-dark);margin-top:clamp(60px,8vw,120px);isolation:isolate;overflow:hidden}
+.topo{position:relative;height:clamp(200px,26vw,380px);margin-bottom:-2px}
+.topo svg{position:absolute;left:0;top:0;width:100%;height:calc(100% + 2px)}
+.topo .w{animation:sway 16s ease-in-out infinite alternate}
+.topo .w2{animation-duration:20s}.topo .w3{animation-duration:24s}.topo .w4{animation-duration:28s}
+@keyframes sway{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+.cta-body{position:relative;z-index:2;padding:var(--s-6) 0 clamp(80px,10vw,140px)}
+.cta h2{font-family:var(--f-serif);font-weight:300;font-size:clamp(40px,5.6vw,76px);line-height:1.02;letter-spacing:-.015em;max-width:14ch;margin-bottom:var(--s-4);text-wrap:balance}
+.cta p{color:var(--c-on-dark-muted);max-width:46ch;margin-bottom:var(--s-6)}
+.cta .row{display:flex;gap:var(--s-2);flex-wrap:wrap}
+
+/* ---------- FOOTER: dusk scene + giant wordmark ---------- */
+.foot{position:relative;background:var(--c-dark-bg);color:var(--c-on-dark);overflow:hidden;isolation:isolate}
+.scene{position:relative;height:clamp(380px,46vw,620px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .net{transform-box:fill-box;transform-origin:20% 100%;animation:dip 9s ease-in-out infinite}
+.scene .net.n2{animation-delay:-4s;animation-duration:11s}
+@keyframes dip{50%{transform:rotate(3deg)}}
+.scene .shim{animation:shim 4s ease-in-out infinite alternate}
+@keyframes shim{to{opacity:.35;transform:translateX(12px)}}
+.scene-text{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(40px,6vw,80px)}
+.scene-text .wrap{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-5);flex-wrap:wrap}
+.scene-text .mono{color:var(--c-on-dark-muted);display:block;margin-bottom:var(--s-4)}
+.scene-text h2{font-family:var(--f-sans);font-weight:500;font-size:clamp(32px,4.2vw,58px);line-height:1.02;letter-spacing:-.02em;max-width:13ch}
+.fade-b{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to bottom,rgba(15,14,13,0),var(--c-dark-bg));z-index:1}
+.wordmark{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(12px,2.4vw,36px);margin-top:calc(-1 * clamp(70px,10vw,150px));color:#e9e4dc}
+.wordmark svg{width:clamp(56px,11vw,160px);height:auto;flex:none}
+.wordmark span{font-family:var(--f-display);font-weight:500;font-stretch:118%;text-transform:uppercase;font-size:clamp(28px,7vw,110px);line-height:.9;letter-spacing:.02em;white-space:nowrap}
+.frow{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s-5);margin-top:clamp(40px,6vw,72px);padding-bottom:var(--s-5)}
+.flinks{display:flex;gap:var(--s-5);flex-wrap:wrap;font-size:var(--t-sm)}
+.flinks a:hover,.legal a:hover{color:var(--c-gold)}
+.frow .mid{display:flex;align-items:center;gap:var(--s-3);color:var(--c-on-dark-muted)}
+.frow .mid::before,.frow .mid::after{content:"";width:clamp(30px,8vw,120px);height:1px;background:rgba(242,238,232,.2)}
+.social{display:flex;gap:var(--s-2);justify-content:flex-end}
+.social a{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(242,238,232,.2);border-radius:var(--r-sm)}
+.social a:hover{border-color:var(--c-gold);color:var(--c-gold)}
+.social svg{width:16px;height:16px}
+.legal{position:relative;z-index:2;display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;padding:var(--s-5) 0 var(--s-7);border-top:1px solid rgba(242,238,232,.12);color:var(--c-on-dark-muted)}
+
+.fab{position:fixed;right:max(var(--s-5),env(safe-area-inset-right));bottom:max(var(--s-5),env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;border-radius:50%;background:var(--c-whatsapp);color:var(--c-on-whatsapp);display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(15,122,64,.6);transition:transform var(--m-base) var(--ease),opacity var(--m-base)}
+.fab svg{width:28px;height:28px}
+.fab.hide{transform:scale(.6) translateY(20px);opacity:0;pointer-events:none}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity var(--m-slow) var(--ease),transform var(--m-slow) var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:1024px){
+  .hero-top,.story,.visit{grid-template-columns:minmax(0,1fr)}
+  .hero-top{gap:var(--s-5)}
+  .hero-side p{max-width:32ch}
+}
+@media (max-width:860px){
+  .links,.bar-end .btn{display:none}
+  .burger{display:grid}
+  .mega{display:none}
+  .mpanel{display:block}
+  .bar{border-radius:20px}
+}
+@media (max-width:600px){
+  :root{--gutter:16px}
+  html{scroll-padding-top:84px}
+  .nav-shell{top:var(--s-3);padding:0 var(--s-3)}
+  .hero{padding-top:112px}
+  .hero-cta .btn{flex:1 1 100%}
+  .hills{min-height:300px;margin-top:var(--s-4)}
+  .l1{bottom:38%}.l2{bottom:14%}
+  .l1 svg{height:170px}.l2 svg{height:220px}.l3 svg{height:190px}
+  .bean{left:auto;right:8%;top:0;width:72px}
+  .hero-tag{display:none}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .fact+.fact{padding-left:0;border-left:0;border-top:1px solid var(--c-border)}
+  .fact{padding:var(--s-4) 0}
+  .menu{margin:0;border-radius:var(--r-lg)}
+  .tabs{width:100%}.tab{flex:1;padding:0 var(--s-2)}
+  .items{grid-template-columns:minmax(0,1fr)}
+  .cta .row .tbtn{flex:1 1 100%;justify-content:center}
+  .scene-text h2{font-size:30px}
+  .scene-text .btn{display:none}
+  .frow{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .frow .mid{display:none}
+  .social{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- NAV -->
+<header class="nav-shell">
+  <nav class="bar" id="bar" aria-label="Main">
+    <div class="bar-row">
+      <a class="brand" href="#top" aria-label="Monsoon Brew Café, home">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#141210"/><ellipse cx="20" cy="20" rx="8.5" ry="11.5" fill="#8a5636"/><ellipse cx="17.5" cy="15" rx="3" ry="4.5" fill="#c08458" opacity=".7"/><path d="M20 9c-3.5 5 3.5 10 0 22" stroke="#141210" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        Monsoon Brew
+      </a>
+      <ul class="links">
+        <li><button type="button" id="megaBtn" aria-expanded="false" aria-controls="panel">Menu <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#hours">Hours</a></li>
+      </ul>
+      <div class="bar-end">
+        <a class="btn btn-ink btn-sm" data-wa="Hi Monsoon Brew! I'd like to place an order." href="#">Order now</a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open menu">
+          <svg class="h" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="panel-wrap" id="panel">
+      <div class="panel-in">
+        <div class="mega">
+          <ul class="quick">
+            <li><a data-wa="Hi Monsoon Brew! I'd like to place an order." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a6 6 0 0 1-12 0z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/></svg><span>Order ahead<small>Pick up in 15 minutes</small></span></a></li>
+            <li><a data-wa="Hi Monsoon Brew! I'd like to reserve a table." href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Reserve a table<small>Window seats go first</small></span></a></li>
+            <li><a href="#hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Opening hours<small data-status-mini>Open daily from 8 AM</small></span></a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Princess+Street+Fort+Kochi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Directions<small>Princess Street, Fort Kochi</small></span></a></li>
+          </ul>
+          <div class="mcols" id="megaCols"></div>
+        </div>
+        <div class="mpanel">
+          <details class="acc"><summary>Menu <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul id="mobMenu"></ul></details>
+          <div class="acc"><a href="#story">Our story</a></div>
+          <div class="acc"><a href="#visit">Visit &amp; contact</a></div>
+          <div class="acc"><a href="#hours">Opening hours</a></div>
+          <a class="btn btn-wa" data-wa="Hi Monsoon Brew! I'd like to place an order." href="#">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-top">
+      <div>
+        <div class="status reveal" data-status role="status"><span class="dot" aria-hidden="true"></span><span class="st">Checking hours…</span></div>
+        <h1 id="hero-title" class="reveal d1">Slow coffee for rainy afternoons</h1>
+      </div>
+      <div class="hero-side reveal d2">
+        <p>Kerala-grown beans, roasted in small batches and poured by hand in Fort Kochi.</p>
+        <div class="hero-cta" id="heroCta">
+          <a class="btn btn-wa" data-wa="Hi Monsoon Brew! I'd like to place an order." href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.8c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.8-4.4 5 5 0 0 1-1.1-2.7c0-1.3.7-1.9.9-2.2.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+            Order on WhatsApp</a>
+          <a class="btn btn-line" href="#menu">See the menu</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hills" aria-hidden="true">
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <filter id="rock" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="4" seed="7" result="t"/>
+            <feDiffuseLighting in="t" surfaceScale="4" lighting-color="#ffffff" result="l"><feDistantLight azimuth="235" elevation="38"/></feDiffuseLighting>
+            <feComposite in="l" in2="SourceAlpha" operator="in" result="lit"/>
+            <feBlend in="SourceGraphic" in2="lit" mode="multiply"/>
+          </filter>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9cbc2"/><stop offset="1" stop-color="#9ea397"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8a78"/><stop offset=".6" stop-color="#4a5847"/><stop offset="1" stop-color="#2c3629"/></linearGradient>
+          <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55634f"/><stop offset=".5" stop-color="#2d382a"/><stop offset="1" stop-color="#151b14"/></linearGradient>
+          <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        </defs>
+      </svg>
+      <div class="layer l1" data-depth=".08">
+        <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0 210C120 150 210 90 330 110s170 90 280 70 160-140 300-150 190 90 300 100 160-60 230-40v210H0z" fill="url(#g1)" filter="url(#rock)"/></svg>
+      </div>
+      <div class="mist m1"></div>
+      <div class="layer l2" data-depth=".16">
+        <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+          <path d="M0 250C90 190 170 120 280 140s150 100 240 90 140-170 280-190 200 120 300 150 120-40 200-60 100 10 140 30v300H0z" fill="url(#g2)" filter="url(#rock)"/>
+          <path d="M0 250C90 190 170 120 280 140s150 100 240 90 140-170 280-190 200 120 300 150 120-40 200-60 100 10 140 30" fill="none" stroke="url(#edge)" stroke-width="3"/>
+          <g fill="none" stroke="#9fb592" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 14">
+            <path d="M540 230c80-30 160-150 260-170"/><path d="M560 262c90-30 170-150 280-170"/><path d="M590 296c90-30 180-150 300-160"/>
+            <path d="M120 230c60-40 110-70 170-60"/><path d="M140 262c60-36 120-64 190-52"/>
+          </g>
+        </svg>
+      </div>
+      <div class="mist m2"></div>
+      <div class="layer l3" data-depth=".26">
+        <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+          <path d="M0 150C110 110 200 40 330 60s180 130 300 120 180-150 330-140 170 110 260 120 150-60 220-40v230H0z" fill="url(#g3)" filter="url(#rock)"/>
+          <path d="M0 150C110 110 200 40 330 60s180 130 300 120 180-150 330-140 170 110 260 120 150-60 220-40" fill="none" stroke="url(#edge)" stroke-width="2.5"/>
+          <g fill="none" stroke="#7f9a72" stroke-opacity=".5" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 16">
+            <path d="M40 200c90-40 180-110 290-110"/><path d="M40 236c100-40 200-110 320-104"/><path d="M60 272c110-40 220-104 340-96"/>
+            <path d="M980 120c90 0 160 80 250 100"/><path d="M960 160c100 0 180 80 280 96"/><path d="M950 200c110 0 200 74 310 86"/>
+          </g>
+        </svg>
+      </div>
+      <div class="rain"></div>
+      <svg class="bean" viewBox="0 0 200 240">
+        <defs>
+          <radialGradient id="bb" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#c98c5f"/><stop offset=".45" stop-color="#7a4a2b"/><stop offset="1" stop-color="#2a170d"/></radialGradient>
+          <radialGradient id="bh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="100" cy="120" rx="78" ry="104" fill="url(#bb)" transform="rotate(-18 100 120)"/>
+        <path d="M118 22c-40 50 30 110-24 196" stroke="#24130a" stroke-width="10" fill="none" stroke-linecap="round" transform="rotate(-18 100 120)"/>
+        <path d="M121 26c-38 50 28 108-22 190" stroke="#d9a074" stroke-opacity=".35" stroke-width="3" fill="none" transform="rotate(-18 100 120)"/>
+        <ellipse cx="66" cy="64" rx="24" ry="14" fill="url(#bh)" transform="rotate(-38 66 64)"/>
+      </svg>
+    </div>
+    <a class="scroll-pill mono" href="#story"><i aria-hidden="true"></i>Scroll</a>
+    <span class="hero-tag mono">Wayanad · 1,100 m</span>
+  </section>
+
+  <!-- STORY -->
+  <section class="band" id="story" aria-labelledby="story-title">
+    <div class="wrap story">
+      <div>
+        <div class="label mono reveal">Our story</div>
+        <blockquote id="story-title" class="reveal d1">Good coffee starts on the hill, <span>long before it reaches your cup.</span></blockquote>
+      </div>
+      <div class="story-copy">
+        <p class="reveal d1">Monsoon Brew began with one hand grinder and a table on a Fort Kochi verandah. Today we buy directly from farms in Wayanad and Idukki, roast twice a week, and keep the menu short so every cup gets attention.</p>
+        <p class="reveal d2">Come for the coffee, stay for the window seats, the old Kochi streets outside and a slice of something freshly baked.</p>
+        <div class="facts reveal d3">
+          <div class="fact"><b>2×</b><span>Fresh roasts every week</span></div>
+          <div class="fact"><b>10</b><span>Drinks on the menu</span></div>
+          <div class="fact"><b>8 AM</b><span>Open every single day</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu band" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <div class="label mono reveal">The menu</div>
+          <h2 id="menu-title" class="h2 reveal d1">Brewed, baked,<br>made fresh</h2>
+        </div>
+        <div class="tabs reveal d2" role="tablist" aria-label="Menu categories" id="tabs"></div>
+      </div>
+      <div id="panels"></div>
+      <div class="menu-foot reveal">
+        <span>Sample menu for this demo. Prices include taxes.</span>
+        <a class="btn btn-ink btn-sm" data-wa="Hi Monsoon Brew! I'd like to order from the menu." href="#">Order from the menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="band" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="label mono reveal">Visit us</div>
+      <h2 id="visit-title" class="h2 reveal d1" style="margin-bottom:var(--s-7)">Find your seat<br>by the window</h2>
+      <div class="visit">
+        <div class="vcard reveal">
+          <h3>Contact</h3>
+          <ul class="clist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>Princess Street, Fort Kochi, Kerala 682001<br><a href="https://www.google.com/maps/search/?api=1&query=Princess+Street+Fort+Kochi" target="_blank" rel="noopener">Get directions</a></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              <span>Call <a href="tel:+919447799056">+91 94477 99056</a></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+              <span><a href="https://instagram.com/hib_maq" target="_blank" rel="noopener">Follow us on Instagram</a></span></li>
+          </ul>
+          <div class="hero-cta">
+            <a class="btn btn-wa" data-wa="Hi Monsoon Brew! I'd like to reserve a table." href="#">Reserve a table</a>
+            <a class="btn btn-line" href="tel:+919447799056">Call us</a>
+          </div>
+        </div>
+        <div class="vcard reveal d1" id="hours">
+          <h3>Opening hours</h3>
+          <div class="status" data-status role="status"><span class="dot" aria-hidden="true"></span><span class="st">Checking hours…</span></div>
+          <table><tbody id="hoursBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="topo" aria-hidden="true">
+      <svg viewBox="0 0 1440 340" preserveAspectRatio="none">
+        <defs><filter id="ds" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="-6" stdDeviation="9" flood-color="#000" flood-opacity=".55"/></filter></defs>
+        <rect width="1440" height="340" fill="#f1efeb"/>
+        <g stroke="#fff" stroke-opacity=".07" stroke-width="1.5">
+        <g class="w"><path d="M-60 40C120 0 260 30 380 80S560 190 700 200 900 110 1040 140 1260 40 1500 20V360H-60z" fill="#36322e" filter="url(#ds)"/></g>
+        <g class="w w2"><path d="M-60 92C120 52 260 78 380 124S560 228 700 238 900 156 1040 182 1260 92 1500 72V360H-60z" fill="#2a2724" filter="url(#ds)"/></g>
+        <g class="w w3"><path d="M-60 144C120 106 260 126 380 168S560 264 700 274 900 200 1040 224 1260 144 1500 124V360H-60z" fill="#211e1b" filter="url(#ds)"/></g>
+        <g class="w w4"><path d="M-60 196C120 160 260 176 380 212S560 300 700 308 900 244 1040 266 1260 196 1500 176V360H-60z" fill="#181614" filter="url(#ds)"/></g>
+        <g class="w"><path d="M-60 248C120 214 260 226 380 256S560 330 700 336 900 288 1040 306 1260 248 1500 228V360H-60z" fill="#0f0e0d" filter="url(#ds)"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="wrap cta-body">
+      <h2 id="cta-title" class="reveal">Ready for your next cup?</h2>
+      <p class="reveal d1">Order ahead for pickup, or save a window seat for this evening. We reply on WhatsApp within minutes during opening hours.</p>
+      <div class="row reveal d2">
+        <a class="tbtn tbtn-go" data-wa="Hi Monsoon Brew! I'd like to place an order." href="#">Order on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="tbtn tbtn-dk" data-wa="Hi Monsoon Brew! I'd like to reserve a table." href="#">Reserve a table <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0e0d"/><stop offset=".45" stop-color="#2a1a10"/><stop offset=".78" stop-color="#7a4320"/><stop offset="1" stop-color="#c7793a"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3a1c"/><stop offset=".4" stop-color="#2a1a10"/><stop offset="1" stop-color="#0f0e0d"/></linearGradient>
+        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd08a"/><stop offset=".35" stop-color="#e2a35a"/><stop offset="1" stop-color="#e2a35a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1440" height="420" fill="url(#sky)"/>
+      <circle cx="980" cy="400" r="190" fill="url(#sun)" opacity=".75"/>
+      <circle cx="980" cy="408" r="46" fill="#ffcf8a"/>
+      <rect y="420" width="1440" height="200" fill="url(#sea)"/>
+      <g fill="#ffcf8a" class="shim"><rect x="930" y="432" width="100" height="3" rx="1.5" opacity=".7"/><rect x="900" y="448" width="160" height="2" rx="1" opacity=".45"/><rect x="950" y="466" width="70" height="2" rx="1" opacity=".5"/><rect x="880" y="486" width="200" height="2" rx="1" opacity=".25"/></g>
+      <path d="M0 420h1440" stroke="#000" stroke-opacity=".5"/>
+      <!-- far shore -->
+      <path d="M0 420v-14c60-6 120-4 180-10s140 4 210-2 150 6 230 0 120 8 190 4 140-8 220-2 160 4 230-2 120 4 180 8v16z" fill="#160e09"/>
+      <!-- Chinese fishing nets -->
+      <pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h9M0 0v9" stroke="#0b0807" stroke-width="1.4"/></pattern>
+      <g transform="translate(400 0)">
+      <path d="M300 300 L460 300 L430 360 Q380 404 330 360Z" fill="url(#mesh)" class="net"/>
+      <path d="M640 330 L760 330 L740 380 Q700 410 660 380Z" fill="url(#mesh)" class="net n2"/>
+      <g fill="none" stroke="#0b0807" stroke-linecap="round">
+        <g class="net">
+          <path d="M150 470 L380 250" stroke-width="7"/><path d="M150 470 L60 360" stroke-width="5"/>
+          <path d="M380 250 L300 300 M380 250 L460 300 M380 250 L330 360 M380 250 L430 360" stroke-width="3"/>
+          <path d="M300 300 Q380 420 460 300 M330 360 Q380 400 430 360" stroke-width="2"/>
+          <path d="M300 300 L330 360 M460 300 L430 360" stroke-width="2"/>
+          <path d="M60 360 L150 470 M70 372 L40 470 M80 384 L60 470" stroke-width="2"/>
+        </g>
+        <g class="net n2">
+          <path d="M520 470 L700 290" stroke-width="6"/><path d="M520 470 L450 380" stroke-width="4"/>
+          <path d="M700 290 L640 330 M700 290 L760 330 M700 290 L660 380 M700 290 L740 380" stroke-width="2.6"/>
+          <path d="M640 330 Q700 430 760 330 M660 380 Q700 412 740 380" stroke-width="1.8"/>
+        </g>
+      </g>
+      <path d="M90 470h160l-12 18H104z M470 470h120l-10 14H480z" fill="#0b0807"/>
+      </g>
+      <!-- palms -->
+      <g fill="#0b0807">
+        <path d="M1210 470c4-60 0-120-10-170h6c12 50 14 110 10 170z"/>
+        <path d="M1203 302c-30-6-60 4-80 22 26-12 52-14 80-10zM1206 300c20-24 50-32 80-28-28 6-54 16-76 34zM1205 302c-10-26-32-44-60-50 24 14 42 32 52 54zM1207 302c26-6 56 2 76 22-24-12-50-16-74-14zM1206 300c4-28 22-50 48-60-20 20-34 40-40 64z"/>
+        <path d="M1320 470c2-46-2-90-12-128h6c12 38 14 82 12 128z"/>
+        <path d="M1312 344c-24-4-48 4-64 18 22-10 42-12 64-8zM1314 342c16-18 40-24 64-20-22 4-42 12-60 26zM1315 344c20-4 44 2 60 18-20-10-40-12-58-10z"/>
+      </g>
+      <!-- boat -->
+      <path d="M260 520c40 8 90 8 130 0l-10 12h-110z" fill="#0b0807"/>
+      <path d="M300 520l4-40 30 40z" fill="#0b0807" opacity=".85"/>
+    </svg>
+    <div class="fade-b"></div>
+    <div class="scene-text">
+      <div class="wrap">
+        <div>
+          <span class="mono">Visit Fort Kochi</span>
+          <h2>Come for coffee. Stay for the sunset.</h2>
+        </div>
+        <a class="btn btn-sm" style="background:var(--c-on-dark);color:var(--c-dark-bg)" href="https://www.google.com/maps/search/?api=1&query=Princess+Street+Fort+Kochi" target="_blank" rel="noopener">Get directions +</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="wordmark" aria-label="Monsoon Brew">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="7"/><ellipse cx="60" cy="60" rx="22" ry="32" fill="none" stroke="currentColor" stroke-width="7"/><path d="M62 28c-10 14 10 30 0 64" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+      <span aria-hidden="true">Monsoon Brew</span>
+    </div>
+    <div class="frow">
+      <nav class="flinks" aria-label="Footer">
+        <a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a><a href="#hours">Hours</a>
+      </nav>
+      <span class="mid mono">Roasted in Kerala · Poured in Kochi</span>
+      <div class="social">
+        <a href="https://instagram.com/hib_maq" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a data-wa="Hi Monsoon Brew!" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4z"/></svg></a>
+      </div>
+    </div>
+    <div class="legal mono">
+      <span>© <span id="yr">2026</span> Monsoon Brew Café · Fictional demo business</span>
+      <span>Sample website by <a href="https://instagram.com/hib_maq" target="_blank" rel="noopener">HIBMAQ</a> · Starter package from ₹1,999</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab hide" id="fab" data-wa="Hi Monsoon Brew! I have a question." href="#" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.8c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.8-4.4 5 5 0 0 1-1.1-2.7c0-1.3.7-1.9.9-2.2.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+</a>
+
+<script>
+{
+  // ---- Business settings (edit per client) ----
+  const WA_NUMBER = '919447799056';
+  const HOURS = {0:[480,1320],1:[480,1260],2:[480,1260],3:[480,1260],4:[480,1260],5:[480,1320],6:[480,1320]}; // minutes, IST
+  const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MENU = [
+    {id:'coffee', label:'Coffee', items:[
+      ['Filter Kaapi','Strong South Indian decoction with frothy hot milk.',90,1],
+      ['Wayanad Pour-Over','Single-origin, hand-poured. Notes of jaggery and cocoa.',180],
+      ['Cappuccino','Double shot, silky milk foam, a dusting of cocoa.',160],
+      ['Cardamom Latte','Espresso, steamed milk and fresh Idukki cardamom.',170],
+      ['Americano','Espresso lengthened with hot water. Clean and bold.',130],
+      ['Masala Chai','For the tea lovers. Ginger, spice and plenty of warmth.',70]]},
+    {id:'cold', label:'Cold', items:[
+      ['Cold Brew','Steeped for 18 hours. Smooth, low in bitterness.',170,1],
+      ['Iced Tender Coconut Latte','Espresso over coconut water ice and milk.',200],
+      ['Iced Mocha','Dark chocolate, espresso and cold milk over ice.',190],
+      ['Lime Soda Tonic','A bright, fizzy cooler for hot Kochi days.',120]]},
+    {id:'bakes', label:'Bakes', items:[
+      ['Banana Walnut Bread','Made with Nendran bananas. Warm, moist, not too sweet.',110],
+      ['Butter Croissant','Flaky layers, baked every morning at 7.',120,1],
+      ['Chocolate Brownie','Fudgy centre, crisp top, best with a pour-over.',130],
+      ['Veg Puff','The Kerala bakery classic, with spiced vegetables.',60]]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rs = n => '₹' + n;
+
+  // Render menu tabs + panels, mega columns, mobile list
+  document.getElementById('tabs').innerHTML = MENU.map((c,i) =>
+    `<button class="tab" role="tab" id="t-${c.id}" aria-controls="p-${c.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(c.label)}</button>`).join('');
+  document.getElementById('panels').innerHTML = MENU.map((c,i) =>
+    `<div class="items${i===0?' show':''}" role="tabpanel" id="p-${c.id}" aria-labelledby="t-${c.id}" tabindex="0"${i?' hidden':''}>` +
+    c.items.map(([n,d,p,pop]) => `<div class="item"><h3>${esc(n)}${pop?' <span class="pop">Popular</span>':''}</h3><span class="price">${rs(p)}</span><p>${esc(d)}</p></div>`).join('') + '</div>').join('');
+  document.getElementById('megaCols').innerHTML = MENU.map(c =>
+    `<div><h3><i></i>${esc(c.label)}</h3><ul>` + c.items.map(([n,,p]) => `<li><a href="#menu" data-tab="${c.id}">${esc(n)}<span>${rs(p)}</span></a></li>`).join('') + '</ul></div>').join('');
+  document.getElementById('mobMenu').innerHTML = MENU.map(c =>
+    `<li><a href="#menu" data-tab="${c.id}"><b>${esc(c.label)}</b>${c.items.length} items</a></li>`).join('');
+
+  // WhatsApp links
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(a.dataset.wa);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  // Live open / closed (IST)
+  const fmt = m => { const h = Math.floor(m/60), mm = m%60; return (((h+11)%12)+1) + (mm?':'+String(mm).padStart(2,'0'):'') + ' ' + (h>=12?'PM':'AM'); };
+  const ist = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  const day = ist.getDay(), mins = ist.getHours()*60 + ist.getMinutes(), [o,c] = HOURS[day];
+  const isOpen = mins >= o && mins < c;
+  const text = isOpen ? 'Open now · until ' + fmt(c) : mins < o ? 'Closed · opens today at ' + fmt(o) : 'Closed · opens tomorrow at ' + fmt(HOURS[(day+1)%7][0]);
+  document.querySelectorAll('[data-status]').forEach(el => { el.classList.toggle('open', isOpen); el.querySelector('.st').textContent = text; });
+  document.querySelectorAll('[data-status-mini]').forEach(el => el.textContent = text);
+  document.getElementById('hoursBody').innerHTML = [1,2,3,4,5,6,0].map(d =>
+    `<tr${d===day?' class="today"':''}><td>${DAYS[d]}</td><td>${fmt(HOURS[d][0])} – ${fmt(HOURS[d][1])}</td></tr>`).join('');
+  document.getElementById('yr').textContent = ist.getFullYear();
+
+  // Tabs
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = t => tabs.forEach(x => {
+    const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+    const p = document.getElementById(x.getAttribute('aria-controls')); p.hidden = !on; p.classList.toggle('show', on);
+  });
+  tabs.forEach((t,i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const k = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:tabs.length-1}[e.key];
+      if (k === undefined) return; e.preventDefault();
+      const n = tabs[(k + tabs.length) % tabs.length]; select(n); n.focus();
+    });
+  });
+
+  // Nav: floating bar grows into a panel
+  const bar = document.getElementById('bar'), megaBtn = document.getElementById('megaBtn'), burger = document.getElementById('burger');
+  let opener = null;
+  const setOpen = (open, src) => {
+    bar.classList.toggle('open', open);
+    megaBtn.setAttribute('aria-expanded', open); burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) opener = src; else if (src === 'esc' && opener) opener.focus();
+  };
+  megaBtn.addEventListener('click', () => setOpen(!bar.classList.contains('open'), megaBtn));
+  burger.addEventListener('click', () => setOpen(!bar.classList.contains('open'), burger));
+  document.addEventListener('click', e => { if (bar.classList.contains('open') && !bar.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) setOpen(false, 'esc'); });
+  document.getElementById('panel').addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    if (a.dataset.tab) select(document.getElementById('t-' + a.dataset.tab));
+    setOpen(false);
+  });
+  document.querySelectorAll('.mpanel .acc > a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+
+  // Bar style + hero parallax on scroll
+  const layers = [...document.querySelectorAll('.layer')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+  const onScroll = () => {
+    bar.classList.toggle('solid', scrollY > 40);
+    if (!still && scrollY < innerHeight * 1.2) layers.forEach(l => l.style.transform = `translate3d(0,${-(scrollY * l.dataset.depth).toFixed(1)}px,0)`);
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  // Active nav link
+  const navMap = {};
+  document.querySelectorAll('.links a[href^="#"]').forEach(a => navMap[a.getAttribute('href').slice(1)] = a);
+  const navIO = new IntersectionObserver(es => es.forEach(e => { const a = navMap[e.target.id]; if (a) a.setAttribute('aria-current', e.isIntersecting); }), {rootMargin:'-45% 0px -50% 0px'});
+  ['story','visit','hours'].forEach(id => navIO.observe(document.getElementById(id)));
+
+  // Floating WhatsApp hidden while hero buttons are visible
+  const fab = document.getElementById('fab');
+  const fabIO = new IntersectionObserver(([e]) => fab.classList.toggle('hide', e.isIntersecting));
+  fabIO.observe(document.getElementById('heroCta'));
+
+  // Footer wordmark: fit the text to the available width
+  const wm = document.querySelector('.wordmark'), wmText = wm.querySelector('span');
+  const fitMark = () => {
+    wmText.style.fontSize = '100px';
+    const room = wm.clientWidth - wm.querySelector('svg').getBoundingClientRect().width - parseFloat(getComputedStyle(wm).columnGap || 0);
+    wmText.style.fontSize = Math.max(28, Math.min(150, 100 * room / wmText.scrollWidth * 0.98)).toFixed(1) + 'px';
+  };
+  const wmRO = new ResizeObserver(fitMark); wmRO.observe(wm);
+  if (document.fonts) document.fonts.ready.then(fitMark);
+
+  // Reveal
+  const revIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => revIO.observe(el));
+}
+</script>
+</body>
+</html>

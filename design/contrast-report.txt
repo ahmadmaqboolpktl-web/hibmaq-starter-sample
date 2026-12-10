@@ -1,0 +1,23 @@
+  AAA   16.27:1  text                     on bg                   
+  AAA   14.47:1  text                     on surface              
+  AAA   18.69:1  text                     on card                 
+  AA     6.43:1  text-muted               on bg                   
+  AA     5.72:1  text-muted               on surface              
+  AAA    7.38:1  text-muted               on card                 
+  AA     6.55:1  on-accent                on accent               
+  AAA    8.79:1  on-accent                on accent-hover         
+  AA     5.70:1  accent                   on bg                   
+  AA     6.55:1  accent                   on card                 
+  AAA   16.69:1  on-dark                  on dark-bg              
+  AAA   15.01:1  on-dark                  on dark-surface         
+  AAA    7.55:1  on-dark-muted            on dark-bg              
+  AA     6.80:1  on-dark-muted            on dark-surface         
+  AAA   11.10:1  accent-soft              on dark-bg              
+  AAA    8.83:1  gold                     on dark-bg              
+  AAA   11.10:1  dark-bg                  on accent-soft          
+  AA     5.41:1  on-whatsapp              on whatsapp             
+  AA     5.72:1  danger                   on bg                   
+  PASS   3.49:1  border-input             on bg                   ui
+  PASS   5.70:1  accent                   on bg                   ui
+
+  21 pairs, 0 failing AA
